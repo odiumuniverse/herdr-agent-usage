@@ -1154,7 +1154,7 @@ fn user_query_from(text: &str) -> Option<String> {
 
 fn summary_line(prompt: &str) -> Option<String> {
     let collapsed: String = prompt.split_whitespace().collect::<Vec<_>>().join(" ");
-    let line = collapsed.trim_start_matches([':', '：']).trim();
+    let line = collapsed.trim_start_matches(':').trim();
     (!line.is_empty()).then(|| line.chars().take(MAX_SUMMARY_CHARS).collect())
 }
 
@@ -2014,9 +2014,9 @@ mod tests {
     }
 
     #[test]
-    fn a_leading_fullwidth_colon_is_stripped_from_the_query() {
+    fn a_leading_colon_is_stripped_from_the_query() {
         let tail = concat!(
-            r#"{"role":"user","message":{"content":[{"type":"text","text":"<user_query>\n： https://example.test/pull/5 review this\n</user_query>"}]}}"#,
+            r#"{"role":"user","message":{"content":[{"type":"text","text":"<user_query>\n: https://example.test/pull/5 review this\n</user_query>"}]}}"#,
             "\n"
         );
         assert_eq!(
@@ -2534,7 +2534,7 @@ mod tests {
         fs::write(
             transcripts.join(format!("{session_id}.jsonl")),
             concat!(
-                r#"{"role":"user","message":{"content":[{"type":"text","text":"<user_query>\n你从头回顾一下我们讨论的待办和问题处都做了吗？\n</user_query>"}]}}"#,
+                r#"{"role":"user","message":{"content":[{"type":"text","text":"<user_query>\nDid we finish every to-do and open question we discussed?\n</user_query>"}]}}"#,
                 "\n"
             ),
         )

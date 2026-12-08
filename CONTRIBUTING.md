@@ -52,7 +52,7 @@ Describe the user-visible problem, resulting behavior, and validation. Include
 regression tests that exercise the actual caller path. Use conventional commit
 prefixes such as `fix:`, `feat:`, and `docs:`.
 
-Keep both READMEs aligned and concise. Record user-facing changes in
+Keep the README concise. Record user-facing changes in
 `CHANGELOG.md`; keep internal task plans out of public documentation. Historical
 research belongs under `docs/research/` with dates and source links. See
 [AGENTS.md](AGENTS.md) for repository-specific implementation constraints.

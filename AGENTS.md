@@ -468,7 +468,7 @@ Wiring the new name is not enough. Also:
 
 1. `Harness`, `from_agent_name`, `AgentSelection` (the enum, `parse`,
    `harness`, `harness_name`), clap `--agent` help, `install.sh` comments,
-   both READMEs, and the plugin description.
+   the README, and the plugin description.
 2. A `PROVIDER_STYLES` row in `src/configure/herdr.rs`, in `SUPPORTED` order.
 3. Settings popup `height` in `herdr-plugin.toml` — one more row. The
    `rows().len()` check fails if this is skipped.

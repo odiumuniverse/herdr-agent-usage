@@ -2804,7 +2804,7 @@ fn is_status_line(value: &str) -> bool {
 
 /// Grok Build help rows look like `/login     Log in or re-authenticate…`.
 /// A real prompt after a slash command has a single space then the text
-/// (`/goal 你在 ti…`).
+/// (`/goal take over L7…`).
 fn is_help_command_row(value: &str) -> bool {
     let trimmed = value.trim();
     if !trimmed.starts_with('/') {
@@ -5138,10 +5138,10 @@ mod tests {
 
     #[test]
     fn extracts_latest_grok_user_prompt_instead_of_ai_output() {
-        let text = "❯ /goal 你在 ti 工作区接手 L7\n先读计划与权威文档，再按七步做 L7 盘点与设计。\n◇ Ran 1 subagent\n计划已读。先冻结坐标并读材料。\n";
+        let text = "❯ /goal take over L7 in the ti workspace\nRead the plan and the reference docs first, then inventory and design L7 in seven steps.\n◇ Ran 1 subagent\nPlan read. Pinning the coordinates and reading the material first.\n";
         assert_eq!(
             extract_topic(text, Harness::Grok).as_deref(),
-            Some("/goal 你在 ti 工作区接手 L7")
+            Some("/goal take over L7 in the ti workspace")
         );
     }
 
@@ -5169,7 +5169,7 @@ mod tests {
 
     #[test]
     fn truncates_topics_without_splitting_utf8() {
-        let topic = truncate_topic(&"你好".repeat(50));
+        let topic = truncate_topic(&"Ж".repeat(100));
         assert!(topic.ends_with('…'));
         assert!(topic.chars().count() <= 78);
     }

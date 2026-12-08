@@ -1,10 +1,7 @@
 # OpenCode Go: key counters versus console meters
 
 > Research date: 2026-09-24 (UTC), observed on a live Go subscription.
-> Supersedes the single-source assumptions in
-> [opencode-go-usage.md](opencode-go-usage.md) where they differ. That note
-> documented the endpoint shape; this one records which meter belongs to which
-> principal.
+> Records which meter belongs to which principal.
 
 ## Two meters, two principals
 
