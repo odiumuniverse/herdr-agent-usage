@@ -41,12 +41,12 @@ in `rust-toolchain.toml`), and at least one supported agent CLI.
 ```sh
 git clone https://github.com/odiumuniverse/herdr-agent-usage.git
 cd herdr-agent-usage
-./install.sh                            # every agent
-./install.sh --agent claude,codex,omp   # or only these
+./install.sh
 ```
 
-The script builds the plugin, links it into Herdr, and runs `configure`. It
-also takes over an old `herdr-agent-quota` install. `./install.sh --help` lists
+The script builds the plugin, links it into Herdr, and runs `configure`. By
+default it sets up every supported agent; `./install.sh --agent
+claude,codex,omp` sets up only those. It also takes over an old `herdr-agent-quota` install. `./install.sh --help` lists
 every option. Restart a running agent only when it has to load a new hook or
 Herdr integration.
 
