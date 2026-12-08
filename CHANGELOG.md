@@ -20,6 +20,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Simplified Chinese README and agent setup playbook, and the research
   notes written in Chinese.
 
+### Fixed
+
+- Dependencies updated for RustSec advisories that failed
+  `cargo audit --deny warnings`. `rusqlite` 0.32 → 0.41 moves the
+  bundled SQLite to `libsqlite3-sys` 0.39 (`RUSTSEC-2026-0459`). `rustls`,
+  `rustls-webpki`, `webpki-roots`, `serde_json`, `url`, `zstd`, `zstd-safe`,
+  `zstd-sys`, and `rustix` move to patched releases within their semver range.
+
 ## [1.7.0] - 2026-10-14
 
 ### Added
